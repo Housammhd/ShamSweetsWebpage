@@ -1,0 +1,6 @@
+{
+  "name": "Al-Sham Sweets | Řemeslná arabská cukrárna v ČR",
+  "description": "Prémiové řemeslné arabské cukroví s pravými pistáciemi v České republice. Tradiční baklava, křupavé knafeh, maamoul a halawet el jibn s doručením po celé ČR.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
