@@ -744,29 +744,57 @@ export const AdminModal: React.FC<AdminModalProps> = ({
                   </select>
                 </div>
 
-                <div>
-                  <label className="block font-semibold text-stone-700 mb-1">
-                    Vzhled / Klíč obrázku (nebo URL)
+                <div className="space-y-2">
+                  <label className="block font-semibold text-stone-700">
+                    Fotografie produktu (výběr z galerie nebo vlastní URL)
                   </label>
                   <select
-                    value={editingProduct?.image || 'baklava_pistachio'}
+                    value={
+                      [
+                        'baklava_pistachio',
+                        'kunafa_cheese',
+                        'maamoul_dates',
+                        'halawet_jibn',
+                        'barazek_sesame',
+                        'royal_box',
+                        'asawer_pistachio',
+                        'namoura_cake',
+                      ].includes(editingProduct?.image || '')
+                        ? editingProduct?.image
+                        : 'custom'
+                    }
+                    onChange={(e) => {
+                      if (e.target.value !== 'custom') {
+                        setEditingProduct({
+                          ...editingProduct,
+                          image: e.target.value,
+                        });
+                      }
+                    }}
+                    className="w-full px-3 py-2 rounded-lg border border-stone-200 text-sm"
+                  >
+                    <option value="baklava_pistachio">Pistáciová Baklava (Foto)</option>
+                    <option value="kunafa_cheese">Sýrové Knafeh (Foto)</option>
+                    <option value="maamoul_dates">Maamoul s datlemi (Foto)</option>
+                    <option value="halawet_jibn">Halawet El Jibn (Foto)</option>
+                    <option value="barazek_sesame">Barazek Sezamové (Foto)</option>
+                    <option value="royal_box">Dárková Kazeta Damascus (Foto)</option>
+                    <option value="asawer_pistachio">Asawer Filo Hnízda (Foto)</option>
+                    <option value="namoura_cake">Namoura Mandlový Koláč (Foto)</option>
+                    <option value="custom">Vlastní URL obrázku níže</option>
+                  </select>
+                  <input
+                    type="text"
+                    value={editingProduct?.image || ''}
                     onChange={(e) =>
                       setEditingProduct({
                         ...editingProduct,
                         image: e.target.value,
                       })
                     }
-                    className="w-full px-3 py-2 rounded-lg border border-stone-200 text-sm"
-                  >
-                    <option value="baklava_pistachio">Pistáciová Baklava (Artisanal Vector)</option>
-                    <option value="kunafa_cheese">Sýrové Knafeh (Artisanal Vector)</option>
-                    <option value="maamoul_dates">Maamoul s datlemi (Artisanal Vector)</option>
-                    <option value="halawet_jibn">Halawet El Jibn (Artisanal Vector)</option>
-                    <option value="barazek_sesame">Barazek Sezamové (Artisanal Vector)</option>
-                    <option value="royal_box">Dárková Kazeta Damascus (Artisanal Vector)</option>
-                    <option value="asawer_pistachio">Asawer Filo Hnízda (Artisanal Vector)</option>
-                    <option value="namoura_cake">Namoura Mandlový Koláč (Artisanal Vector)</option>
-                  </select>
+                    placeholder="https://... nebo klíč fotografie"
+                    className="w-full px-3 py-1.5 rounded-lg border border-stone-200 text-xs font-mono text-stone-600"
+                  />
                 </div>
 
                 <div>

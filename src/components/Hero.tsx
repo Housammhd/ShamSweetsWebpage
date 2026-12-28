@@ -95,14 +95,16 @@ export const Hero: React.FC<HeroProps> = ({ currentLang }) => {
             </div>
           </div>
 
-          {/* Right Column: Visual Focal Centerpiece (Fresh Open Pistachio & Levantine Arabesque) */}
+          {/* Right Column: Visual Focal Centerpiece (Fresh Open Pistachio) */}
           <div className="lg:col-span-5 flex justify-center lg:justify-end">
-            <div className="relative w-full max-w-md bg-gradient-to-b from-stone-50 to-stone-100/60 p-6 sm:p-8 rounded-2xl border border-stone-200/90 shadow-sm">
-              <div className="absolute top-4 right-4 text-[11px] font-mono font-medium text-stone-500 uppercase tracking-wider bg-white/80 backdrop-blur-xs px-2.5 py-1 rounded-md border border-stone-200/60">
-                Antep Pistachios · 1. Jakost
+            <div className="relative w-full max-w-md bg-white p-3 sm:p-4 rounded-2xl border border-stone-200/90 shadow-sm">
+              <div className="relative">
+                <PistachioHeroGraphic className="w-full" />
+                <div className="absolute top-3 right-3 z-10 text-[11px] font-mono font-medium text-stone-800 uppercase tracking-wider bg-white/90 backdrop-blur-xs px-2.5 py-1 rounded-md border border-stone-200/80 shadow-xs">
+                  Antep Pistachios · 1. Jakost
+                </div>
               </div>
-              <PistachioHeroGraphic className="w-full h-auto py-2" />
-              <div className="text-center pt-2">
+              <div className="text-center pt-3 pb-1">
                 <p className="text-xs font-display italic text-[#064e3b]">
                   „Každé křupnutí odhaluje poklad zeleného zlata Orientu.“
                 </p>
